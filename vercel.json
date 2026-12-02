@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/residences/:h", "destination": "/residence?h=:h" },
+    { "source": "/guest/:h", "destination": "/guest?h=:h" }
+  ]
+}

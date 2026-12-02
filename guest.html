@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest guide | KMM Hospitality</title>
+<meta name="description" content="Guest guide.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe8">
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/js/lenis.css">
+<link rel="stylesheet" href="assets/css/kmm.css">
+</head>
+<body class="solid">
+<div id="kmm-header"></div>
+<main style="padding-top:84px">
+<section class="sec"><div class="wrap" style="max-width:900px">
+<span class="kick" id="g-city"></span><h1 class="h3" style="font-size:clamp(2rem,5vw,3.4rem)"><span data-l="en">Welcome to</span><span data-l="pt">Bem-vindo à</span> <span id="g-name"></span></h1>
+<p style="color:var(--mut)"><span data-l="en">Everything you need during your stay. This page is the one linked from the QR codes in the house.</span><span data-l="pt">Tudo o que você precisa durante a estadia. Esta é a página dos QR codes da casa.</span></p>
+<div class="guest-g" data-stagger>
+<div class="guest-card"><span class="kick">Wi‑Fi</span><div class="copy" style="margin-top:14px"><span id="g-net"></span></div><div class="copy" style="margin-top:8px"><span id="g-pass"></span><button data-copy="g-pass"><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div></div>
+<div class="guest-card"><span class="kick"><span data-l="en">Door code</span><span data-l="pt">Código da porta</span></span><p style="font-size:2rem;letter-spacing:.2em;margin-top:10px" id="g-door"></p></div>
+<div class="guest-card"><span class="kick">Check-out</span><p style="margin-top:10px"><span data-l="en">Until 11 am. Leave the keys on the console and close the windows.</span><span data-l="pt">Até 11h. Deixe as chaves no aparador e feche as janelas.</span></p></div>
+<div class="guest-card"><span class="kick"><span data-l="en">Need anything?</span><span data-l="pt">Precisa de algo?</span></span><p style="margin:10px 0 16px"><span data-l="en">Concierge on WhatsApp, 8 am to 10 pm.</span><span data-l="pt">Concierge no WhatsApp, das 8h às 22h.</span></p><a class="btn btn-d" href="https://wa.me/5500000000000">WhatsApp</a></div>
+</div></div></section>
+</main>
+<div id="kmm-footer"></div>
+<script src="assets/js/kmm.js"></script>
+<script>
+(()=>{const H=KMM_HOMES[new URLSearchParams(location.search).get('h')]||KMM_HOMES['casa-leme'],$=i=>document.getElementById(i);
+$('g-name').textContent=H.name;$('g-city').innerHTML=`<span data-l="en">${H.city.en}</span><span data-l="pt">${H.city.pt}</span>`;$('g-net').textContent=H.wifi[0];$('g-pass').textContent=H.wifi[1];$('g-door').textContent=H.door;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText($(b.dataset.copy).textContent);b.style.opacity=.4;setTimeout(()=>b.style.opacity=1,800)})})();
+</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/core.js"></script>
+</body></html>
